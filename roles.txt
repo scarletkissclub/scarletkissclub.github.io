@@ -1,0 +1,14 @@
+# Scarlet Kiss staff roles - one line per role:  role: Name, Name
+owner: Critical Ren
+co-owner: Ex_Nicotia
+head of security: MootWarrior
+security: Dakota, LewisTheAxolotl
+bouncer: jwgamer
+silent security: Mr_Ducky0, ApollosGrace
+bartender: Ex_Nicotia, LewisTheAxolotl
+dancer: Ex_Nicotia, CriticalRen
+photographer:
+dj:
+vip:
+supporter:
+verified guest:
