@@ -1,8 +1,38 @@
 [
-  { "name": "Critical Ren", "role": "Owner · Dancer", "intro": "", "photo": "" },
-  { "name": "Ex_Nicotia", "role": "Co-owner · Bartender · Dancer", "intro": "", "photo": "" },
-  { "name": "MootWarrior", "role": "Head of Security", "intro": "", "photo": "" },
-  { "name": "Dakota", "role": "Security", "intro": "", "photo": "" },
-  { "name": "LewisTheAxolotl", "role": "Security · Bartender", "intro": "", "photo": "" },
-  { "name": "jwgamer", "role": "Bouncer", "intro": "", "photo": "" }
+  {
+    "name": "Critical Ren",
+    "role": "Owner · Dancer",
+    "intro": "",
+    "photo": ""
+  },
+  {
+    "name": "Ex_Nicotia",
+    "role": "Co-owner · Bartender · Dancer",
+    "intro": "",
+    "photo": ""
+  },
+  {
+    "name": "MootWarrior",
+    "role": "Head of Security",
+    "intro": "",
+    "photo": ""
+  },
+  {
+    "name": "Dakota",
+    "role": "Security",
+    "intro": "",
+    "photo": ""
+  },
+  {
+    "name": "LewisTheAxolotl",
+    "role": "Security · Bartender",
+    "intro": "hello world iv been working clubs for a few months now i like drama tv shows",
+    "photo": "photos/staff-20261201133710-fotos.jpg"
+  },
+  {
+    "name": "jwgamer",
+    "role": "Bouncer",
+    "intro": "",
+    "photo": ""
+  }
 ]
