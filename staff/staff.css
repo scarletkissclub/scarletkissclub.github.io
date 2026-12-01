@@ -10,7 +10,14 @@
 .msg { margin: 14px 0 0; padding: 8px 12px; border: 1px solid rgba(201, 164, 92, 0.5); text-align: center; }
 .msg.bad { border-color: #c8102e; color: #ff9fae; }
 .msg.good { border-color: #6bd18f; color: #b9f0cb; }
-.status-set { color: #8cd9a6; }
+.status-set { color: #8cd9a6; margin-right: 10px; }
+.edit-item.no-img { grid-template-columns: 1fr auto; }
+.edit-item.profile { grid-template-columns: 160px 1fr auto; }
+.edit-item.profile img { width: 160px; height: 200px; }
+.profile-name { margin: 0; font: 700 20px "Cinzel", serif; color: var(--gold-hi); }
+.profile-name .role { display: block; font: 600 12px "Cinzel", serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--crimson-hi); }
+#profile-intro { min-height: 150px; }
+@media (max-width: 640px) { .edit-item.profile { grid-template-columns: 96px 1fr; } .edit-item.profile img { width: 96px; height: 120px; } }
 .status-unset { color: #ffb36b; }
 .tabs { display: flex; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
 .tabs button.on { background: linear-gradient(#4a0c1a, #22060c); border-color: var(--gold-hi); }
