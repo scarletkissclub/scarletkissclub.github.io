@@ -17,6 +17,16 @@
     return fetch(path, { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; });
   }
 
+  // ---- announcements (newest first)
+  getJson("data/announcements.json").then(function (list) {
+    var box = document.getElementById("news-list");
+    if (!list.length) { box.innerHTML = '<p class="empty-note">No announcements right now. Check the boards in the club lobby.</p>'; return; }
+    box.innerHTML = list.slice().reverse().map(function (a) {
+      return '<article class="news"><h3>' + esc(a.title || "Announcement") + "</h3>" + (a.date ? '<p class="news-date">' + esc(a.date) + "</p>" : "") +
+             "<p>" + esc(a.text || "").replace(/\n/g, "<br>") + "</p></article>";
+    }).join("");
+  });
+
   // ---- staff introductions
   getJson("data/staff.json").then(function (staff) {
     var grid = document.getElementById("staff-grid");

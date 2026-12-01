@@ -12,6 +12,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }   /* hidden always wins over the button and bar styles */
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
@@ -93,6 +94,11 @@ h2::after { content: ""; display: block; width: 160px; height: 1px; margin: 10px
 .shot.text-only blockquote { margin: 0; font: italic 20px "Cormorant Garamond", serif; color: var(--bone); }
 .empty-note { text-align: center; color: var(--muted); font-style: italic; grid-column: 1 / -1; }
 
+.news { padding: 12px 0 16px; border-bottom: 1px solid rgba(201, 164, 92, 0.2); }
+.news:last-child { border-bottom: 0; }
+.news h3 { margin: 0; font: 700 20px "Cinzel", serif; letter-spacing: 0.06em; color: var(--gold-hi); }
+.news-date { margin: 2px 0 6px; color: var(--crimson-hi); font: 600 13px "Cinzel", serif; letter-spacing: 0.1em; }
+.news p { margin: 0; }
 .event { display: grid; grid-template-columns: 170px 110px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(201, 164, 92, 0.2); }
 .event:last-child { border-bottom: 0; }
 .event .when { color: var(--gold-hi); font: 600 15px "Cinzel", serif; }
