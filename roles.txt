@@ -1,6 +1,6 @@
 # Scarlet Kiss staff roles - one line per role:  role: Name, Name
 owner: Critical Ren
-co-owner: Ex_Nicotia
+co-owner: Uncle Eclipse
 head of security: MootWarrior
 security: Dakota, LewisTheAxolotl
 bouncer: jwgamer
@@ -12,3 +12,16 @@ dj:
 vip:
 supporter:
 verified guest:
+
+# Staff board (staff rooms). Lines starting with # are notes and are ignored.
+[official events]
+# one per line:  day or date | time | event | where   (shown on the public site and the club's events boards)
+
+[host events]
+# events Host-tier supporters run:  date | time | event | host | where
+
+[blacklist]
+# one per line:  Player: VRChat name - reason   or   Group: group name - reason
+
+[dancers]
+# one per locker:  locker | display name | title | introduction | more about them | link
