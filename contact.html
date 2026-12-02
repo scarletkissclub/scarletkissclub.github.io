@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Scarlet Kiss</title>
+  <meta name="description" content="Contact the Scarlet Kiss staff team about renting a poster location, making a report, partnerships, or your ideas and requests, and browse answered questions.">
+  <link rel="canonical" href="https://scarletkissclub.github.io/contact.html">
+  <meta name="theme-color" content="#1a0408">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Scarlet Kiss">
+  <meta property="og:title" content="Contact | Scarlet Kiss">
+  <meta property="og:description" content="Contact the Scarlet Kiss staff team and browse answered questions.">
+  <meta property="og:url" content="https://scarletkissclub.github.io/contact.html">
+  <meta property="og:image" content="https://scarletkissclub.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/ren_emblem.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="contact">
+  <header class="topbar">
+    <a class="brand" href="./"><img src="assets/ren_emblem.png" alt="">Scarlet Kiss</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="./" data-page="home">Home</a>
+      <a href="announcements.html" data-page="announcements">Announcements</a>
+      <a href="schedule.html" data-page="schedule">Schedule</a>
+      <a href="team.html" data-page="staff">Staff</a>
+      <a href="photos.html" data-page="photos">Photos</a>
+      <a href="partners.html" data-page="partners">Partners</a>
+      <a href="contact.html" data-page="contact">Contact</a>
+      <a href="support.html" data-page="support">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="panel page-top">
+      <h1 class="page-title">Contact</h1>
+      <p class="lead">Contact the staff team about renting a poster location, making a report, or submitting your ideas and requests! All submissions are only available for staff to see.</p>
+
+      <form id="contact-form" class="contact-form" novalidate>
+        <p class="small required-note">* required</p>
+        <label>Inquiry type *
+          <select name="type" required>
+            <option value="">Choose one</option>
+            <option>Poster</option>
+            <option>Report</option>
+            <option>Partnership</option>
+            <option>Request</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Name / VRChat name<input name="name" type="text" maxlength="80" autocomplete="nickname"></label>
+        <fieldset>
+          <legend>Are you in the Discord server?</legend>
+          <label class="choice"><input type="radio" name="inDiscord" value="yes"> Yes</label>
+          <label class="choice"><input type="radio" name="inDiscord" value="no"> No</label>
+        </fieldset>
+        <label>Discord username<input name="discord" type="text" maxlength="64" autocomplete="off"></label>
+        <label>Message *<textarea name="message" maxlength="2000" required></textarea></label>
+        <fieldset>
+          <legend>Do you consent to your inquiry (message only) being shared on the website or in world to help others who may have the same questions? *</legend>
+          <label class="choice"><input type="radio" name="consent" value="yes" required> Yes</label>
+          <label class="choice"><input type="radio" name="consent" value="no"> No</label>
+        </fieldset>
+        <label class="trap" aria-hidden="true">Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+        <div><button type="submit">Send to the staff team</button></div>
+        <p id="contact-msg" class="msg" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Answered Questions</h2>
+      <p class="lead">Questions the staff team has answered before, shared with the sender's permission.</p>
+      <div class="faq-tools">
+        <div id="faq-filter" class="filters"></div>
+        <input id="faq-search" type="search" placeholder="Search answered questions..." aria-label="Search answered questions">
+      </div>
+      <div id="faq-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Scarlet Kiss &middot; a VRChat club by Critical Ren</p>
+    <p class="small"><a href="contact.html">Contact the staff team</a> &middot; <a href="staff/">Staff and partner login</a></p>
+  </footer>
+  <script src="staff/config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

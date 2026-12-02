@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scarlet Kiss | Gothic Cabaret Club in VRChat</title>
-  <meta name="description" content="Scarlet Kiss is Critical Ren's gothic cabaret club in VRChat: a grand stage, a mixing bar, a VIP lounge and a friendly staff. Meet the staff, see club photos, funny moments, events and news.">
+  <title>Scarlet Kiss | Social &amp; Entertainment Club in VRChat</title>
+  <meta name="description" content="Scarlet Kiss is a social and entertainment club in VRChat built around connection, expression, and unforgettable experiences: live DJs, performances, events and VRChat's first intentionally universally compatible FBT club.">
   <link rel="canonical" href="https://scarletkissclub.github.io/">
   <meta name="theme-color" content="#1a0408">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Scarlet Kiss">
-  <meta property="og:title" content="Scarlet Kiss | Gothic Cabaret Club in VRChat">
-  <meta property="og:description" content="Critical Ren's gothic cabaret club in VRChat. Meet the staff, see club photos, funny moments, events and news.">
+  <meta property="og:title" content="Scarlet Kiss | Social &amp; Entertainment Club in VRChat">
+  <meta property="og:description" content="A social and entertainment club in VRChat: live DJs, performances, events, and VRChat's first intentionally universally compatible FBT club.">
   <meta property="og:url" content="https://scarletkissclub.github.io/">
   <meta property="og:image" content="https://scarletkissclub.github.io/assets/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -26,83 +26,43 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="home">
   <header class="topbar">
-    <a class="brand" href="#top"><img src="assets/ren_emblem.png" alt="">Scarlet Kiss</a>
-    <nav>
-      <a href="#about">The Club</a>
-      <a href="#news">News</a>
-      <a href="#staff">Staff</a>
-      <a href="#photos">Photos</a>
-      <a href="#moments">Moments</a>
-      <a href="#events">Events</a>
-      <a href="#support">Support</a>
+    <a class="brand" href="./"><img src="assets/ren_emblem.png" alt="">Scarlet Kiss</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      <a href="./" data-page="home">Home</a>
+      <a href="announcements.html" data-page="announcements">Announcements</a>
+      <a href="schedule.html" data-page="schedule">Schedule</a>
+      <a href="team.html" data-page="staff">Staff</a>
+      <a href="photos.html" data-page="photos">Photos</a>
+      <a href="partners.html" data-page="partners">Partners</a>
+      <a href="contact.html" data-page="contact">Contact</a>
+      <a href="support.html" data-page="support">Support</a>
     </nav>
   </header>
 
-  <main id="top">
+  <main>
     <section class="hero">
-      <h1 class="sign">
-        <img class="sign-glow" src="assets/sign_feature_glow.png" alt="">
-        <img class="sign-letters" src="assets/sign_feature.png" alt="Scarlet Kiss">
-      </h1>
-      <p class="tagline">A gothic cabaret club in VRChat</p>
-      <a class="button" href="#about">Step inside</a>
+      <h1 class="banner-frame"><img src="assets/banner.jpg" alt="Scarlet Kiss" width="1317" height="530"></h1>
+      <p class="tagline">A social and entertainment club in VRChat</p>
     </section>
 
     <section id="about" class="panel">
       <h2>The Club</h2>
-      <p>Scarlet Kiss is Critical Ren's dark-romance cabaret: a gothic mansion of crimson velvet, black marble and antique gold,
-        with a grand stage, a hands-on mixing bar, a domed VIP lounge with four private suites, and a staff who look after every guest.</p>
-      <p class="small">Find it in VRChat as <em>Scarlet Kiss</em>. Read the rules and consent board in the lobby when you arrive.</p>
-    </section>
-
-    <section id="news" class="panel">
-      <h2>Announcements</h2>
-      <div id="news-list"></div>
-    </section>
-
-    <section id="staff" class="panel">
-      <h2>Meet the Staff</h2>
-      <p class="lead">The people who keep the lights low and the night safe.</p>
-      <div id="staff-grid" class="grid cards"></div>
-    </section>
-
-    <section id="photos" class="panel">
-      <h2>Club Photos</h2>
-      <div id="photo-grid" class="grid gallery"></div>
-    </section>
-
-    <section id="moments" class="panel">
-      <h2>Funny Moments</h2>
-      <div id="moment-grid" class="grid gallery"></div>
+      <p>Scarlet Kiss is a social and entertainment club built around connection, expression, and unforgettable experiences. Our mission is to create an inclusive community through live DJs, interactive experiences, captivating performances, and genuine social connections. We are proud to be VRChat’s first intentionally universally compatible FBT club, we prioritize accessibility regardless of platform, hospitality, individuality, mutual respect, and consent, ensuring everyone has a place to belong, participate, and enjoy the experience.</p>
     </section>
 
     <section id="events" class="panel">
-      <h2>Events</h2>
+      <h2>Upcoming Events</h2>
       <div id="events-list"></div>
-    </section>
-
-    <section id="support" class="panel">
-      <h2>Support Scarlet Kiss</h2>
-      <p>VIP and supporter memberships are on Ren's Patreon. They help keep the lights on.</p>
-      <div class="linkbar">
-        <span class="linkbar-head">Support Scarlet Kiss on Patreon</span>
-        <a id="patreon" href="https://patreon.com/CriticalRen?utm_medium=unknown&amp;utm_source=join_link&amp;utm_campaign=creatorshare_creator&amp;utm_content=copyLink" target="_blank" rel="noopener">https://patreon.com/CriticalRen?utm_medium=unknown&amp;utm_source=join_link&amp;utm_campaign=creatorshare_creator&amp;utm_content=copyLink</a>
-        <button id="copy-patreon" type="button">Copy link</button>
-      </div>
+      <p class="more"><a class="button" href="schedule.html">See the weekly schedule</a></p>
     </section>
   </main>
 
-  <div id="lightbox" class="lightbox" hidden>
-    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
-    <img alt="">
-    <p class="lightbox-caption"></p>
-  </div>
-
   <footer>
-    <p>Scarlet Kiss &middot; a VRChat world by Critical Ren</p>
-    <p class="small"><a href="staff/">Staff login</a></p>
+    <p>Scarlet Kiss &middot; a VRChat club by Critical Ren</p>
+    <p class="small"><a href="contact.html">Contact the staff team</a> &middot; <a href="staff/">Staff and partner login</a></p>
   </footer>
   <script src="app.js"></script>
 </body>
