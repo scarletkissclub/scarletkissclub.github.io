@@ -16,12 +16,16 @@ verified guest:
 # Staff board (staff rooms). Lines starting with # are notes and are ignored.
 [official events]
 # one per line:  day or date | time | event | where   (shown on the public site and the club's events boards)
+TESTING
 
 [host events]
 # events Host-tier supporters run:  date | time | event | host | where
+TESTING
 
 [blacklist]
 # one per line:  Player: VRChat name - reason   or   Group: group name - reason
+TESTING
 
 [dancers]
 # one per locker:  locker | display name | title | introduction | more about them | link
+TESTING
