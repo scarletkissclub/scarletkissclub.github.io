@@ -3,5 +3,10 @@
     "title": "Testing!",
     "text": "Testing to see if this works!!",
     "date": "12/01/2026"
+  },
+  {
+    "title": "EXAMPLE FOR SHOWCASING",
+    "text": "This is an example announcement for showcasing and testing.",
+    "date": "12/02/2026"
   }
 ]
