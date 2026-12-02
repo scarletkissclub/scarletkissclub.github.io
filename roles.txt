@@ -1,6 +1,6 @@
 # Scarlet Kiss staff roles - one line per role:  role: Name, Name
 owner: Critical Ren
-co-owner: Uncle Eclipse, UИCLΞ ΞCLIPSΞ
+co-owner: UИCLΞ ΞCLIPSΞ
 head of security: MootWarrior
 security: Dakota, LewisTheAxolotl
 bouncer: jwgamer, LewisTheAxolotl
