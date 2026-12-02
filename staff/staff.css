@@ -65,6 +65,33 @@ textarea { width: 100%; min-height: 130px; font-family: Consolas, monospace; fon
 #status { color: var(--muted); font-style: italic; }
 button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
 
+.small-btn { padding: 4px 10px !important; font-size: 11px !important; text-align: center; }
+.hint { color: var(--muted); font-size: 15px; font-style: italic; margin: 0 0 8px; }
+.count { display: inline-block; min-width: 20px; margin-left: 6px; padding: 0 6px; border-radius: 10px; background: var(--crimson); color: #fff; font-size: 11px; line-height: 18px; letter-spacing: 0; }
+
+/* inbox */
+.inquiry { border-left: 3px solid rgba(201, 164, 92, 0.4); }
+.inquiry.st-new { border-left-color: var(--crimson); }
+.inquiry.st-published { border-left-color: #6bd18f; }
+.inquiry p { margin: 0; }
+.inq-head { font: 600 12px "Cinzel", serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.inq-head .tag { color: var(--gold-hi); border: 1px solid rgba(201, 164, 92, 0.5); padding: 1px 8px; }
+.inquiry.st-new .inq-status { color: #ff9fae; }
+.inq-from { color: var(--muted); font-size: 16px; }
+.inq-msg { margin: 4px 0 !important; font-size: 18px; color: var(--bone); white-space: normal; }
+.inquiry textarea { min-height: 54px; }
+.publish-box { display: grid; gap: 8px; margin-top: 6px; padding: 10px; border: 1px dashed rgba(107, 209, 143, 0.6); }
+.publish-box label, .lbl { display: grid; gap: 4px; font: 600 12px "Cinzel", serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-hi); }
+.publish-box textarea, .lbl input, .lbl textarea { text-transform: none; letter-spacing: 0; }
+
+/* schedule editor */
+.edit-item.day-edit { grid-template-columns: 120px 1fr; }
+.day-name { font: 700 15px "Cinzel", serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-hi); padding-top: 8px; }
+
+/* a partner's own page */
+.partner-form { margin-bottom: 18px; }
+.partner-form .edit-item.profile img { height: 160px; object-fit: cover; }
+
 .preview-box { max-width: 900px; width: 100%; max-height: 80vh; overflow: auto; background: #0a0507; border: 1px solid var(--gold); padding: 16px 20px; }
 .preview-box h3 { font: 700 16px "Cinzel", serif; color: var(--gold-hi); margin: 0 0 10px; }
 .preview-box pre { white-space: pre-wrap; word-break: break-word; color: var(--bone); font-size: 14px; margin: 0; }
@@ -74,4 +101,5 @@ button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
   .edit-item { grid-template-columns: 64px 1fr; }
   .edit-item img { width: 64px; height: 64px; }
   .edit-item .side { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; }
+  .edit-item.day-edit { grid-template-columns: 1fr; }
 }

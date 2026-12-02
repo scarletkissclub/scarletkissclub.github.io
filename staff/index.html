@@ -28,7 +28,7 @@
         <label>VRChat name<input id="login-name" type="text" autocomplete="username" required></label>
         <label>Password<input id="login-pass" type="password" autocomplete="current-password" required></label>
         <button type="submit">Sign in</button>
-        <p class="small">First time? Use your VRChat name and the starting password the owners gave you, then choose your own password.</p>
+        <p class="small">For staff and partners. First time? Use your VRChat name and the starting password the owners gave you, then choose your own password.</p>
         <p class="small">Forgotten your password? Ask an owner to reset your account, then sign in with the starting password again.</p>
       </form>
       <p id="login-msg" class="msg" hidden></p>
@@ -48,19 +48,42 @@
 
     <section id="app" hidden>
       <nav class="tabs">
-        <button data-tab="profile" type="button">My profile</button>
+        <button data-tab="profile" data-staff type="button">My profile</button>
+        <button data-tab="inbox" data-staff type="button">Inbox <span id="inbox-count" class="count" hidden></span></button>
+        <button data-tab="partnership" data-partner type="button">My partnership</button>
         <button data-tab="roles" data-owner type="button">Roles</button>
         <button data-tab="announce" data-owner type="button">Announcements</button>
         <button data-tab="board" data-owner type="button">Events &amp; staff board</button>
+        <button data-tab="schedule" data-owner type="button">Schedule</button>
         <button data-tab="site" data-owner type="button">Website</button>
+        <button data-tab="partners" data-owner type="button">Partners</button>
         <button data-tab="accounts" data-owner type="button">Accounts</button>
       </nav>
 
-      <!-- MY PROFILE (everyone) -->
+      <!-- MY PROFILE (staff) -->
       <section data-pane="profile" class="panel" hidden>
         <h2>My Profile</h2>
-        <p class="lead">How you appear under Meet the Staff on the public site.</p>
+        <p class="lead">How you appear on the Staff page of the public site.</p>
         <div id="profile-box"></div>
+      </section>
+
+      <!-- INBOX (staff) -->
+      <section data-pane="inbox" class="panel" hidden>
+        <h2>Inbox</h2>
+        <p class="lead">Messages from the Contact page. Only staff can see them. Mark a message handled once someone has dealt with it, and leave a note for the others. Owners can publish an answer to the public Answered Questions, but only when the sender agreed.</p>
+        <div class="toolbar">
+          <select id="inbox-status"><option value="open">New and handled</option><option value="new">New</option><option value="handled">Handled</option><option value="published">Published</option><option value="all">Everything</option></select>
+          <select id="inbox-type"><option value="">Every type</option><option>Poster</option><option>Report</option><option>Partnership</option><option>Request</option><option>Other</option></select>
+          <button id="inbox-refresh" type="button">Refresh</button>
+        </div>
+        <div id="inbox-list" class="edit-list"></div>
+      </section>
+
+      <!-- MY PARTNERSHIP (partners) -->
+      <section data-pane="partnership" class="panel" hidden>
+        <h2>My Partnership</h2>
+        <p class="lead">How your partnership appears on the Partners page of the public site.</p>
+        <div id="partnership-box"></div>
       </section>
 
       <!-- ROLES (owners) -->
@@ -81,7 +104,7 @@
       <!-- ANNOUNCEMENTS (owners) -->
       <section data-pane="announce" class="panel" hidden>
         <h2>Announcements</h2>
-        <p class="lead">Published on the public site, newest first.</p>
+        <p class="lead">Published on the Announcements page of the public site, newest first.</p>
         <div class="form">
           <label>Title<input id="ann-title" type="text" maxlength="120"></label>
           <label>Announcement<textarea id="ann-text" maxlength="1500"></textarea></label>
@@ -93,8 +116,15 @@
       <!-- EVENTS AND STAFF BOARD (owners) -->
       <section data-pane="board" class="panel" hidden>
         <h2>Events &amp; Staff Board</h2>
-        <p class="lead">Official events show on the public site and on the events boards in the club. The rest is on the staff boards in the staff rooms, and the dancer locker profiles. One entry per line.</p>
+        <p class="lead">Official events show on the home page of the public site and on the events boards in the club. The rest is on the staff boards in the staff rooms, and the dancer locker profiles. One entry per line.</p>
         <div id="board-sections"></div>
+      </section>
+
+      <!-- WEEKLY SCHEDULE (owners) -->
+      <section data-pane="schedule" class="panel" hidden>
+        <h2>Schedule</h2>
+        <p class="lead">What to expect each night of the week, on the Schedule page of the public site. Leave a day empty and it shows "Nothing scheduled".</p>
+        <div id="schedule-edit" class="edit-list"></div>
       </section>
 
       <!-- WEBSITE (owners) -->
@@ -107,15 +137,27 @@
         <h3 class="sub">Club photos</h3>
         <div id="photos-edit" class="edit-list"></div>
         <div class="toolbar"><input id="photo-file" type="file" accept="image/*" multiple><input id="photo-caption" type="text" placeholder="Caption (optional)"><button id="photo-add" type="button">Upload photos</button></div>
-        <h3 class="sub">Funny moments</h3>
-        <div id="moments-edit" class="edit-list"></div>
-        <div class="toolbar"><input id="moment-file" type="file" accept="image/*"><input id="moment-caption" type="text" placeholder="What happened? (a quote or a caption)"><button id="moment-add" type="button">Add moment</button></div>
+        <h3 class="sub">Support buttons</h3>
+        <p class="hint">One button per platform on the Support page. Links must start with https://.</p>
+        <div id="links-edit" class="edit-list"></div>
+        <button id="link-add" type="button">Add a platform</button>
+        <h3 class="sub">Answered questions</h3>
+        <p class="hint">Shown on the Contact page. Publish new ones from the Inbox; edit or remove them here.</p>
+        <div id="faq-edit" class="edit-list"></div>
+      </section>
+
+      <!-- PARTNERS (owners) -->
+      <section data-pane="partners" class="panel" hidden>
+        <h2>Partners</h2>
+        <p class="lead">The Partners page of the public site. "Who can edit" lists the VRChat names that may sign in and change that partner's name, description, link and picture (separate several with commas). They sign in like staff: the starting password first, then their own. These names are in a public file, like the role list.</p>
+        <div id="partners-edit" class="edit-list"></div>
+        <button id="partner-add" type="button">Add a partner</button>
       </section>
 
       <!-- ACCOUNTS (owners) -->
       <section data-pane="accounts" class="panel" hidden>
         <h2>Accounts</h2>
-        <p class="lead">Everyone on a staff role can sign in. Until they choose their own password, their account opens with the starting password, so ask new staff to sign in soon. If someone forgets their password, reset their account here; they then sign in with the starting password and choose a new one. Taking someone off the staff list removes their access.</p>
+        <p class="lead">Everyone on a staff role, and every partner login, can sign in. Until they choose their own password, their account opens with the starting password, so ask new people to sign in soon. If someone forgets their password, reset their account here; they then sign in with the starting password and choose a new one. Taking someone off the lists removes their access.</p>
         <div id="account-list" class="role-list"></div>
       </section>
 
