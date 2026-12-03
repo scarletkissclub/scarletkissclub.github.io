@@ -11,7 +11,7 @@ photographer:
 dj:
 vip:
 supporter:
-verified guest:
+verified guest: JasperLuvsU
 
 # Staff board (staff rooms). Lines starting with # are notes and are ignored.
 [official events]
