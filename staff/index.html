@@ -52,6 +52,7 @@
         <button data-tab="inbox" data-staff type="button">Inbox <span id="inbox-count" class="count" hidden></span></button>
         <button data-tab="partnership" data-partner type="button">My partnership</button>
         <button data-tab="roles" data-owner type="button">Roles</button>
+        <button data-tab="blacklist" data-blacklist type="button">Blacklist</button>
         <button data-tab="announce" data-owner type="button">Announcements</button>
         <button data-tab="board" data-owner type="button">Events &amp; staff board</button>
         <button data-tab="schedule" data-owner type="button">Schedule</button>
@@ -101,6 +102,27 @@
         <div id="role-list" class="role-list"></div>
       </section>
 
+      <!-- BLACKLIST (owners change it; the security team can read it) -->
+      <section data-pane="blacklist" class="panel" hidden>
+        <h2>Blacklist</h2>
+        <p class="lead">Anyone on this list is jailed automatically as soon as they join the club, on every visit while they're on it, and the door scanner turns them away. Players are matched by their exact VRChat display name (upper and lower case don't matter), so if someone changes their name, add the new one. VRChat doesn't let worlds see which groups someone is in, so group entries show on the staff board but can't jail anyone.</p>
+        <p class="hint" id="bl-who"></p>
+        <div class="bl-add" id="bl-add-box">
+          <select id="bl-type" aria-label="Player or group"><option value="player">Player</option><option value="group">Group</option></select>
+          <input id="bl-name" type="text" maxlength="80" placeholder="Exact VRChat display name" autocomplete="off" aria-label="Name">
+          <input id="bl-reason" type="text" maxlength="200" placeholder="Reason (short)" autocomplete="off" aria-label="Reason">
+          <button id="bl-add" type="button">Add to blacklist</button>
+        </div>
+        <p id="bl-msg" class="msg" hidden></p>
+        <div class="toolbar">
+          <input id="bl-search" type="search" placeholder="Check a name or search the reasons..." autocomplete="off">
+          <select id="bl-filter" aria-label="Show"><option value="">Players and groups</option><option value="player">Players</option><option value="group">Groups</option></select>
+          <button id="bl-refresh" type="button">Refresh</button>
+        </div>
+        <p id="bl-count" class="hint"></p>
+        <div id="bl-list" class="edit-list"></div>
+      </section>
+
       <!-- ANNOUNCEMENTS (owners) -->
       <section data-pane="announce" class="panel" hidden>
         <h2>Announcements</h2>
@@ -116,7 +138,7 @@
       <!-- EVENTS AND STAFF BOARD (owners) -->
       <section data-pane="board" class="panel" hidden>
         <h2>Events &amp; Staff Board</h2>
-        <p class="lead">Official events show on the home page of the public site and on the events boards in the club. The rest is on the staff boards in the staff rooms, and the dancer locker profiles. One entry per line.</p>
+        <p class="lead">Official events show on the home page of the public site and on the events boards in the club. Host events are on the staff boards in the staff rooms, and the dancer locker profiles on the lockers backstage. One entry per line. The blacklist has its own tab.</p>
         <div id="board-sections"></div>
       </section>
 

@@ -84,6 +84,21 @@ button:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
 .publish-box label, .lbl { display: grid; gap: 4px; font: 600 12px "Cinzel", serif; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-hi); }
 .publish-box textarea, .lbl input, .lbl textarea { text-transform: none; letter-spacing: 0; }
 
+/* blacklist */
+.bl-add { display: grid; grid-template-columns: 120px minmax(160px, 1fr) minmax(160px, 1.4fr) auto; gap: 10px; align-items: center; margin: 14px 0 4px; padding: 12px; background: rgba(200, 16, 46, 0.08); border: 1px solid rgba(200, 16, 46, 0.45); }
+.bl-item { border-left: 3px solid var(--crimson); }
+.bl-item.bl-group { border-left-color: var(--violet); }
+.bl-item p { margin: 0; }
+.bl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.bl-head .tag { font: 600 11px "Cinzel", serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-hi); border: 1px solid rgba(201, 164, 92, 0.5); padding: 1px 8px; }
+.bl-name { font: 700 19px "Cinzel", serif; color: var(--bone); word-break: break-word; }
+.bl-date { color: var(--muted); font-size: 15px; font-style: italic; }
+.bl-reason { font-size: 18px; }
+#bl-count { font-size: 17px; font-style: normal; }
+.bl-yes { color: #ff9fae; }
+.bl-no { color: #b9f0cb; }
+@media (max-width: 640px) { .bl-add { grid-template-columns: 1fr; } }
+
 /* schedule editor */
 .edit-item.day-edit { grid-template-columns: 120px 1fr; }
 .day-name { font: 700 15px "Cinzel", serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-hi); padding-top: 8px; }

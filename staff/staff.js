@@ -5,6 +5,8 @@
 //  - partners edit their own entry on the Partners page (name, description, link, picture);
 //  - owners (owner, co-owner) also change the roles, events and staff board, announcements, the weekly schedule,
 //    the site's introductions, photos, support buttons and answered questions, the partners, and the accounts.
+//  - the blacklist tab: owners add people and take them off (each change saves straight away); the head of
+//    security, security, bouncers and silent security can read it. The server decides who may change it.
 // It talks to the panel's server (window.SK_API); every save there is a commit naming the person.
 // With no server configured (or ?demo) it runs in demo mode: it reads the site's own files and saves nothing.
 (function () {
@@ -128,6 +130,7 @@
   }
 
   // demo mode: the same screens, nothing leaves the browser
+  var demoBlacklist = null;
   var demoInbox = [
     { id: "inq:demo-1", at: new Date(Date.now() - 3600e3).toISOString(), type: "Poster", name: "Velvet Fox", inDiscord: "yes", discord: "velvetfox", message: "How much does it cost to rent a poster spot in the corridor for a month?", consent: "yes", status: "new", note: "", by: "" },
     { id: "inq:demo-2", at: new Date(Date.now() - 86400e3).toISOString(), type: "Report", name: "", inDiscord: "no", discord: "", message: "Someone was crashing people near the bar on Saturday around midnight.", consent: "no", status: "handled", note: "Checked the logs, blacklisted.", by: "Demo owner" }
@@ -140,7 +143,9 @@
         if (/partner/i.test(name) && !roles.length) return { name: name, roles: [], owner: false, hidden: true, staff: false, partners: ["p-demo"] };
         var owner = /owner/i.test(name) || roles.indexOf("owner") >= 0 || roles.indexOf("co-owner") >= 0;
         if (!roles.length) roles = owner ? ["owner"] : ["bartender"];
-        return { name: name, roles: roles, owner: owner, hidden: roles.length === 1 && roles[0] === "silent security", staff: true, partners: [] };
+        var has = function (k) { return roles.indexOf(k) >= 0; };
+        var blacklist = owner ? "edit" : (has("head of security") || has("security") || has("bouncer") || has("silent security") ? "view" : "");
+        return { name: name, roles: roles, owner: owner, hidden: roles.length === 1 && roles[0] === "silent security", staff: true, partners: [], blacklist: blacklist };
       });
     }
     function sign(name) { sessionStorage.setItem("sk_demo_name", name); return demoUser(name).then(function (u) { return { token: "demo", user: u }; }); }
@@ -175,6 +180,22 @@
       return Promise.resolve(it);
     }
     if (path === "/api/inquiries/delete") { demoInbox = demoInbox.filter(function (x) { return x.id !== body.id; }); return Promise.resolve({ message: "Deleted (demo)." }); }
+    if (path === "/api/blacklist") {
+      var got = demoBlacklist ? Promise.resolve(demoBlacklist) : fetch("../roles.txt", { cache: "no-cache" }).then(function (r) { return r.text(); }).then(function (t) {
+        var sec = parseRoles(t).sections.filter(function (s) { return isBlacklistSection(s.name); })[0];
+        return (demoBlacklist = sec ? sec.lines.slice() : []);
+      });
+      return got.then(function (lines) {
+        if (method === "GET") return { lines: lines.slice(), sha: null, canEdit: me.blacklist === "edit" };
+        if (me.blacklist !== "edit") throw new Error("Only owners can change the blacklist");
+        var at = lines.indexOf(body.line);
+        if (body.op === "add") lines.push(body.line);
+        else if (at < 0) throw new Error("That entry has changed since you loaded the list. Press Refresh and try again.");
+        else if (body.op === "remove") lines.splice(at, 1);
+        else lines[at] = body.to;
+        return { lines: lines.slice() };
+      });
+    }
     if (path.indexOf("/api/file?path=") === 0) {
       var p = decodeURIComponent(path.split("=")[1]);
       return fetch("../" + p, { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : (p.slice(-5) === ".json" ? "[]" : ""); }).then(function (t) {
@@ -202,6 +223,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-owner]"), function (b) { b.hidden = !me.owner; });
     Array.prototype.forEach.call(document.querySelectorAll("[data-staff]"), function (b) { b.hidden = !isStaff(); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-partner]"), function (b) { b.hidden = !myPartners().length; });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-blacklist]"), function (b) { b.hidden = !me.blacklist; });
     $("savebar").hidden = !me.owner;
     setStatus("Loading...");
     var need = me.owner ? FILES : (isStaff() ? ["data/staff.json"] : []).concat(myPartners().length ? ["data/partners.json"] : []);
@@ -217,6 +239,7 @@
         renderRoles(); renderBoard(); renderAnnouncements(); renderSchedule(); renderSite(); renderPartners(); renderAccounts();
       }
       if (isStaff()) { renderProfile(); loadInbox(); }
+      if (me.blacklist) loadBlacklist();
       if (myPartners().length) renderPartnership();
       setStatus("Everything is up to date");
       openTab(me.owner ? "roles" : isStaff() ? "profile" : "partnership");
@@ -462,7 +485,8 @@
   // ------------------------------------------------------------------ events and staff board (owners)
 
   function renderBoard() {
-    $("board-sections").innerHTML = SECTIONS.map(function (s, i) {
+    // (the blacklist has its own tab)
+    $("board-sections").innerHTML = SECTIONS.filter(function (s) { return s[0] !== "blacklist"; }).map(function (s, i) {
       var sec = model.sections.filter(function (x) { return x.name.toLowerCase() === s[0]; })[0];
       var body = sec.lines.filter(function (l) { return l.charAt(0) !== "#"; }).join("\n");
       return '<div class="board-section"><label for="sec-' + i + '">' + s[1] + '</label><p class="hint">' + esc(s[2]) + '</p><textarea id="sec-' + i + '" data-section="' + s[0] + '">' + esc(body) + "</textarea></div>";
@@ -475,6 +499,117 @@
     var notes = sec.lines.filter(function (l) { return l.charAt(0) === "#"; });
     sec.lines = notes.concat(t.value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean));
     markDirty("roles.txt", "edited " + name);
+  });
+
+  // ------------------------------------------------------------------ blacklist (owners change it; the security team reads it)
+  //
+  // The [blacklist] section of roles.txt: "Player: VRChat name - reason" jails that player as soon as they join the
+  // club (an exact display-name match, case ignored); "Group: group name - reason" only shows on the staff board.
+  // Changes go through the server one at a time (/api/blacklist), each on the latest list, and save straight away.
+
+  var bl = { lines: [], canEdit: false };
+
+  function isBlacklistSection(name) { return ["blacklist", "blacklisted", "blacklistedgroups"].indexOf(String(name).toLowerCase().replace(/[\s_-]/g, "")) >= 0; }
+
+  /** A blacklist line as the world reads it (a line without "Player:" or "Group:" counts as a player). */
+  function blEntry(line) {
+    var s = String(line).trim(), low = s.toLowerCase(), kind = "player", plain = false;
+    if (low.indexOf("group:") === 0) { kind = "group"; s = s.slice(6); }
+    else if (low.indexOf("player:") === 0) s = s.slice(7);
+    else plain = true;
+    s = s.trim();
+    var d = s.indexOf(" - "), name = (d >= 0 ? s.slice(0, d) : s).trim(), reason = d >= 0 ? s.slice(d + 3).trim() : "", date = "";
+    var m = reason.match(/\s*\(added (\d{2}\/\d{2}\/\d{4})\)$/);
+    if (m) { date = m[1]; reason = reason.slice(0, m.index).trim(); }
+    return { line: line, kind: kind, name: name, reason: reason, date: date, plain: plain, key: kind + ":" + norm(name) };
+  }
+  function blLine(kind, name, reason, date) {
+    var tail = (reason + (date ? " (added " + date + ")" : "")).trim();
+    return (kind === "group" ? "Group: " : "Player: ") + name + (tail ? " - " + tail : "");
+  }
+
+  function loadBlacklist() {
+    $("bl-list").innerHTML = '<p class="none">Loading...</p>';
+    api("GET", "/api/blacklist").then(function (r) { bl.lines = r.lines || []; bl.canEdit = !!r.canEdit; renderBlacklist(); },
+      function (e) { $("bl-list").innerHTML = '<p class="error">' + esc(e.message) + "</p>"; });
+  }
+
+  function renderBlacklist() {
+    var q = norm($("bl-search").value), f = $("bl-filter").value, all = [];
+    bl.lines.forEach(function (l, i) { if (l.charAt(0) !== "#") { var e = blEntry(l); e.i = i; all.push(e); } });
+    var players = all.filter(function (e) { return e.kind === "player"; }).length, groups = all.length - players;
+    $("bl-add-box").hidden = !bl.canEdit;
+    $("bl-who").textContent = bl.canEdit
+      ? "Changes save straight away; the world picks them up when an instance starts (or an owner presses Reload in the Owner Panel). Anyone can read the list on the club's site, because that's where the world reads it from, so keep reasons short and leave out anything personal."
+      : "You can see the list, and check a name before letting someone in. Owners add people and take them off.";
+    var typed = $("bl-search").value.trim(), exact = q && all.some(function (e) { return norm(e.name) === q; });
+    $("bl-count").innerHTML = players + " player" + (players === 1 ? "" : "s") + " and " + groups + " group" + (groups === 1 ? "" : "s") + " on the blacklist" +
+      (q ? (exact ? ' &middot; <strong class="bl-yes">' + esc(typed) + " is on it</strong>" : ' &middot; <span class="bl-no">nobody called exactly "' + esc(typed) + '" is on it</span>') : "");
+    var shown = all.filter(function (e) { return (!f || e.kind === f) && (!q || norm(e.name).indexOf(q) >= 0 || norm(e.reason).indexOf(q) >= 0); }).reverse();
+    $("bl-list").innerHTML = shown.length ? shown.map(function (e) {
+      return '<div class="edit-item no-img bl-item bl-' + e.kind + '" data-i="' + e.i + '"><div class="fields">' +
+        '<p class="bl-head"><span class="tag">' + (e.kind === "group" ? "Group" : "Player") + '</span> <span class="bl-name">' + esc(e.name) + "</span>" +
+        (e.date ? ' <span class="bl-date">added ' + esc(e.date) + "</span>" : "") + "</p>" +
+        (bl.canEdit ? '<input type="text" class="bl-reason-edit" maxlength="200" value="' + esc(e.reason) + '" placeholder="No reason given" aria-label="Reason">'
+                    : '<p class="bl-reason">' + (e.reason ? esc(e.reason) : '<span class="none">No reason given</span>') + "</p>") +
+        (e.kind === "group" ? '<p class="small">Shows on the staff board only: VRChat doesn\'t let worlds see which groups someone is in.</p>' : "") +
+        (e.plain ? '<p class="small">Written without "Player:" in front; the world still treats it as a player\'s name.</p>' : "") +
+        "</div>" + (bl.canEdit ? '<div class="side"><button type="button" data-bl="save" hidden>Save reason</button><button type="button" data-bl="remove">Take off</button></div>' : "") + "</div>";
+    }).join("") : '<p class="none">' + (all.length ? "No matches." : "Nobody is on the blacklist.") + "</p>";
+  }
+
+  /** Sends one change; resolves true when it saved. */
+  function blChange(body, done) {
+    msg("bl-msg", "Saving...", true);
+    return api("POST", "/api/blacklist", body).then(function (r) {
+      bl.lines = r.lines;
+      // owners: keep the roles editor's copy of the file in step, so saving roles afterwards keeps this change
+      if (model) { var sec = model.sections.filter(function (s) { return isBlacklistSection(s.name); })[0]; if (sec) sec.lines = r.lines.slice(); }
+      if (files["roles.txt"] && r.prevSha && files["roles.txt"].sha === r.prevSha) files["roles.txt"].sha = r.sha;
+      renderBlacklist();
+      msg("bl-msg", done + (DEMO ? " (Demo: nothing was saved.)" : " The list on the site updates in about a minute."), true);
+      return true;
+    }, function (e) { msg("bl-msg", e.message); return false; });
+  }
+
+  $("bl-add").addEventListener("click", function () {
+    var kind = $("bl-type").value, name = $("bl-name").value.trim().replace(/^(player|group):\s*/i, ""), reason = $("bl-reason").value.trim().replace(/\s+/g, " ");
+    if (!name) return msg("bl-msg", kind === "group" ? "Type the group's name first." : "Type their exact VRChat display name first.");
+    if (name.indexOf(" - ") >= 0) return msg("bl-msg", 'A name can\'t contain " - " (that separates the name from the reason).');
+    var line = blLine(kind, name, reason, today()), key = blEntry(line).key;
+    var already = bl.lines.filter(function (l) { return l.charAt(0) !== "#" && blEntry(l).key === key; })[0];
+    if (already) return msg("bl-msg", blEntry(already).name + " is already on the blacklist.");
+    $("bl-add").disabled = true;
+    blChange({ op: "add", line: line }, kind === "group" ? name + " (group) is on the blacklist." : name + " is on the blacklist: they'll be jailed as soon as they join.").then(function (saved) {
+      $("bl-add").disabled = false;
+      if (saved) { $("bl-name").value = ""; $("bl-reason").value = ""; }
+    });
+  });
+  ["bl-name", "bl-reason"].forEach(function (id) { $(id).addEventListener("keydown", function (e) { if (e.key === "Enter") $("bl-add").click(); }); });
+  $("bl-search").addEventListener("input", renderBlacklist);
+  $("bl-filter").addEventListener("change", renderBlacklist);
+  $("bl-refresh").addEventListener("click", function () { msg("bl-msg", ""); loadBlacklist(); });
+  $("bl-list").addEventListener("input", function (e) {
+    var item = e.target.closest(".bl-item"), b = item && item.querySelector('[data-bl="save"]');
+    if (b) b.hidden = false;
+  });
+  $("bl-list").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.classList.contains("bl-reason-edit")) e.target.closest(".bl-item").querySelector('[data-bl="save"]').click();
+  });
+  $("bl-list").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-bl]");
+    if (!b) return;
+    var item = b.closest(".bl-item"), line = bl.lines[+item.getAttribute("data-i")];
+    if (line == null) return;
+    var en = blEntry(line);
+    if (b.getAttribute("data-bl") === "remove") {
+      if (!confirm("Take " + en.name + " off the blacklist?" + (en.kind === "player" ? " They won't be jailed when they join any more." : ""))) return;
+      blChange({ op: "remove", line: line }, en.name + " is off the blacklist.");
+    } else {
+      var to = blLine(en.kind, en.name, item.querySelector(".bl-reason-edit").value.trim().replace(/\s+/g, " "), en.date);
+      if (to === line) { b.hidden = true; return; }
+      blChange({ op: "edit", line: line, to: to }, "Saved the reason for " + en.name + ".");
+    }
   });
 
   // ------------------------------------------------------------------ announcements (owners)
