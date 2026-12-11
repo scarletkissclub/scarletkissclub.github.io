@@ -27,6 +27,7 @@ TESTING
 TESTING
 Player: KadenX03 - Known to cause drama, spread false rumors, and mocks people who are suicidal. (added 12/11/2026)
 Player: Cupid’s Arrow - Owner and staff are known to cause drama, be rude, mock suicidal people, and harass others. (added 12/11/2026)
+Player: ExpressLane - Known to cause drama, spread false rumors, and mocks people who are suicidal. (added 12/11/2026)
 
 [dancers]
 # one per locker:  locker | display name | title | introduction | more about them | link
