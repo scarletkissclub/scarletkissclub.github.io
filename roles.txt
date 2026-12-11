@@ -25,6 +25,7 @@ TESTING
 [blacklist]
 # one per line:  Player: VRChat name - reason   or   Group: group name - reason
 TESTING
+Player: KadenX03 - Known to cause drama, spread false rumors, and mocks people who are suicidal. (added 12/11/2026)
 
 [dancers]
 # one per locker:  locker | display name | title | introduction | more about them | link
